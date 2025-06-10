@@ -83,7 +83,7 @@ function Footer() {
         const blob = await response.blob();
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob); // Create a temporary URL for the blob
-        link.setAttribute("download", "Imran Farhat CV.pdf");
+        link.setAttribute("download", "Imran Farhat Resume.pdf");
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
