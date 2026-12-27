@@ -2,15 +2,14 @@
 
 # Farhat Portfolio
 
-Welcome to Farhat Portfolio, a showcase of I. Farhat's creative projects and skills in HTML, CSS, Tailwind CSS, JavaScript, and React JS. Explore amazing projects, ideas, and their implementations!
+This is the portfolio website of Imran Farhat, a Software Development Engineer who works on DevOps, AWS and Next.js. It is live at [farhat.vercel.app](https://farhat.vercel.app).
 
-## Introduction
+## Pages
 
-Farhat Portfolio is designed to exhibit the expertise and creativity of I. Farhat through a collection of projects developed using various technologies.
-
-## Description
-
-Farhat Portfolio is a comprehensive display of I. Farhat's competence in HTML, CSS, Tailwind CSS, JavaScript, and React JS. Discover an array of projects, ideas, and their real-world implementations!
+- **Home:** Introduction and skills across cloud, DevOps, frontend, backend and databases.
+- **About:** Work experience and education.
+- **Projects:** Attend QR, Sync Shore, SkipPi, T.I.S. and FeSA.
+- **Contact:** Contact form and social links.
 
 ## Installation
 
@@ -41,7 +40,7 @@ Installing Farhat Portfolio allows for convenient access to the portfolio as a s
 
 ## Owner
 
-- **Name:** I. Farhat
+- **Name:** Imran Farhat
 - **Portfolio Website:** [https://farhat.vercel.app](https://farhat.vercel.app)
 
 ## How to Clone
