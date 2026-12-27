@@ -3,12 +3,12 @@ import Footer from "../components/Footer.js";
 import { IoGlobeOutline } from "react-icons/io5";
 import { MdInstallDesktop } from "react-icons/md";
 import { BsGithub } from "react-icons/bs";
-import { FaMailBulk } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import pngTISLogo from "../assets/images/icons/TIS.png";
 import pngSkipPiLogo from "../assets/images/icons/SkipPi.png";
 import pngFeSALogo from "../assets/images/icons/FeSA.png";
 import pngAttendQRLogo from "../assets/images/icons/AttendQR.png";
+import pngSyncShoreLogo from "../assets/images/icons/SyncShore.png";
 import svgWave from "../assets/images/backgrounds/wave.svg";
 
 function Projects() {
@@ -29,8 +29,7 @@ function Projects() {
               Projects
             </h1>
             <p className="px-2 md:px-4 text-justify text-[#f5f5f5]/75 drop-shadow shadow-black flex flex-wrap gap-x-1">
-              These are products and websites I have built, starting with the
-              most recent.
+              Products and websites I have built.
             </p>
           </article>
         </section>
@@ -59,32 +58,22 @@ function Projects() {
               </h3>
               <p>
                 <em>
-                  QR Attendance System <code>Mar'24 - Present</code>
+                  QR Attendance System <code>Mar'24</code>
                 </em>
                 <span>
                   <strong>Next.js</strong>
                   <strong>NestJS</strong>
-                  <strong>TypeScript</strong>
-                  <strong>MongoDB</strong>
-                  <strong>AWS (EC2, SQS)</strong>
-                  <strong>Python</strong>
-                  <strong>Raspberry Pi</strong>
+                  <strong>AWS</strong>
                 </span>
-              </p>
-              <p>
-                I built this multi-tenant web app for managing attendance with QR
-                codes. It detects location spoofing and works with or without
-                its IoT device. I designed that device using a Raspberry Pi and
-                Python, with a QR scanner, screen, buzzer and 3D-printed box. It
-                saves scans offline.
               </p>
             </div>
 
             <div className="projects-card">
               <figure onClick={() => window.open("https://syncshore.in")}>
-                <FaMailBulk
-                  className="h-32 w-32 p-4 text-[#16181d]"
-                  title="Sync Shore"
+                <img
+                  src={pngSyncShoreLogo}
+                  alt="Sync Shore Logo"
+                  loading="lazy"
                 />
               </figure>
 
@@ -102,12 +91,12 @@ function Projects() {
               </h3>
               <p>
                 <em>
-                  Bulk Email and Assignments <code>Jun'24</code>
+                  Bulk Email Platform <code>Jun'24</code>
                 </em>
-              </p>
-              <p>
-                I built this SaaS application for bulk emailing and online
-                assignment management.
+                <span>
+                  <strong>Next.js</strong>
+                  <strong>Tailwind CSS</strong>
+                </span>
               </p>
             </div>
 
@@ -140,7 +129,7 @@ function Projects() {
               </h3>
               <p>
                 <em>
-                  YouTube Ad-Skipping Extension <code>Feb'24</code>
+                  YouTube Ad Skipper <code>Feb'24</code>
                 </em>
                 <span>
                   <strong>JavaScript</strong>
@@ -175,12 +164,11 @@ function Projects() {
               </h3>
               <p>
                 <em>
-                  The International School Website <code>Nov'23</code>
+                  School Website <code>Nov'23</code>
                 </em>
                 <span>
                   <strong>JavaScript</strong>
                   <strong>Tailwind CSS</strong>
-                  <strong>HTML</strong>
                 </span>
               </p>
             </div>
@@ -212,12 +200,11 @@ function Projects() {
               </h3>
               <p>
                 <em>
-                  Business Portfolio Website <code>Aug'23</code>
+                  Business Website <code>Aug'23</code>
                 </em>
                 <span>
                   <strong>JavaScript</strong>
                   <strong>CSS</strong>
-                  <strong>HTML</strong>
                 </span>
               </p>
             </div>
