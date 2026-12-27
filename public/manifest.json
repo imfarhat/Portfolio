@@ -1,6 +1,7 @@
 {
   "short_name": "Farhat",
   "name": "Farhat Portfolio",
+  "description": "Portfolio of Imran Farhat, Software Development Engineer working with DevOps, AWS and Next.js.",
   "icons": [
     {
       "src": "/favicon.ico",
