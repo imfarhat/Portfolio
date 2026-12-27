@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import SocialLinks from "../components/SocialLinks.js";
 import cvPdf from "../assets/docs/i-farhat-cv.pdf";
@@ -8,10 +8,8 @@ import pngFeSALogo from "../assets/images/icons/FeSA.png";
 function Footer() {
   const [user, setUser] = useState({
     subEmail: "",
-    resumeEmail: "",
     folioRating: null,
   });
-  const inputResumeReqRef = useRef(null);
 
   let name, value;
   const handleInputChange = (e) => {
@@ -70,25 +68,7 @@ function Footer() {
         throw new Error("Backend response was not ok");
       }
       // Handle success response here
-      submitButton.innerHTML =
-        et.name === "Resumers" ? "Downloading..." : "Success &check;";
-      // Option 1: Download from a URL (if cvPdf points to a valid URL)
-      if (et.name === "Resumers") {
-        const response = await fetch(cvPdf);
-
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-
-        const blob = await response.blob();
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob); // Create a temporary URL for the blob
-        link.setAttribute("download", "Imran Farhat Resume.pdf");
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        submitButton.innerHTML = "Downloaded &check;";
-      }
+      submitButton.innerHTML = "Success &check;";
     } catch (error) {
       // Handle error here
       submitButton.innerHTML = "Error !";
@@ -98,7 +78,6 @@ function Footer() {
         et.reset();
         setUser({
           subEmail: "",
-          resumeEmail: "",
           folioRating: null,
         });
         submitButton.innerHTML = submitBtnInitialaValue;
@@ -139,16 +118,6 @@ function Footer() {
   useEffect(() => {
     window.scrollY > 0 && scrollToTop();
   }, []); // Empty dependency array i.e. this effect runs only once, on mount
-
-  function locateResumeReqInput() {
-    if (inputResumeReqRef.current) {
-      window.scrollTo({
-        top: document.body.scrollHeight, // Scroll to the bottom of the page
-        behavior: "smooth",
-      });
-      inputResumeReqRef.current.focus();
-    }
-  }
 
   return (
     <footer className="flex flex-col items-center justify-center gap-4 bg-[#16181d] shadow">
@@ -256,15 +225,16 @@ function Footer() {
         <div className="footer-link-card">
           <h3 className="footer-card-h3">For Recruiters</h3>
           <ul>
-            <button
-              onClick={locateResumeReqInput}
+            <a
+              href={cvPdf}
+              download="Imran Farhat Resume.pdf"
               className="footer-links-panel-item"
             >
               Resume
-            </button>
-            <li className="footer-links-panel-item">Web Developer</li>
-            <li className="footer-links-panel-item">Persuising UG Degree</li>
-            <li className="footer-links-panel-item">Working with React JS</li>
+            </a>
+            <li className="footer-links-panel-item">DevOps and Frontend</li>
+            <li className="footer-links-panel-item">AWS, Docker, CI/CD</li>
+            <li className="footer-links-panel-item">React and Next.js</li>
           </ul>
         </div>
       </section>
@@ -391,38 +361,14 @@ function Footer() {
               </button>
             </form>
 
-            <form
-              action=""
-              method="post"
-              name="Resumers"
-              autoComplete="off"
-              onSubmit={handleFooterForm}
-              className="flex flex-col gap-4 md:gap-6 items-center justify-center"
+            <a
+              href={cvPdf}
+              download="Imran Farhat Resume.pdf"
+              title="Download Resume"
+              className="feedback-tab-btn text-center"
             >
-              <input
-                type="email"
-                maxLength="35"
-                size="30"
-                required
-                pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
-                name="resumeEmail"
-                id="resumeEmail"
-                placeholder="Enter your email to download resume"
-                value={user.resumeEmail}
-                onChange={handleInputChange}
-                ref={inputResumeReqRef}
-                className="feedback-tab-input"
-                title="Enter your email to download resume!"
-              />
-              <button
-                title="Download Resume"
-                type="submit"
-                disabled={false}
-                className="feedback-tab-btn"
-              >
-                Download &#9729; 
-              </button>
-            </form>
+              Download Resume &#9729;
+            </a>
           </article>
         </div>
       </section>
