@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import SocialLinks from "../components/SocialLinks.js";
-import cvPdf from "../assets/docs/i-farhat-cv.pdf";
 import svgWave from "../assets/images/backgrounds/wave.svg";
 import pngFeSALogo from "../assets/images/icons/FeSA.png";
+
+const resumeUrl = `${process.env.PUBLIC_URL}/Imran_Farhat_Resume.pdf`;
 
 function Footer() {
   const [user, setUser] = useState({
@@ -226,8 +227,8 @@ function Footer() {
           <h3 className="footer-card-h3">For Recruiters</h3>
           <ul>
             <a
-              href={cvPdf}
-              download="Imran Farhat Resume.pdf"
+              href={resumeUrl}
+              download="Imran_Farhat_Resume.pdf"
               className="footer-links-panel-item"
             >
               Resume
@@ -362,8 +363,8 @@ function Footer() {
             </form>
 
             <a
-              href={cvPdf}
-              download="Imran Farhat Resume.pdf"
+              href={resumeUrl}
+              download="Imran_Farhat_Resume.pdf"
               title="Download Resume"
               className="feedback-tab-btn min-w-0 text-center"
             >
@@ -376,7 +377,8 @@ function Footer() {
       <section className="px-2 py-4 md:px-4 flex items-center justify-between gap-2.5 text-[#fdfdff] bg-transparen w-full text-xs md:text-base">
         <Link to="/" className="flex gap-1 md:gap-1.5">
           <span>&copy;</span> <span>{new Date().getFullYear()}</span>
-          <span>I. Farhat</span>
+          <span className="md:hidden">I. Farhat</span>
+          <span className="hidden md:inline">Imran Farhat</span>
         </Link>
         <Link
           to="https://farhateservices.pages.dev"

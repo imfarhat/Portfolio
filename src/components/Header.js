@@ -146,7 +146,8 @@ function Header() {
           to="/"
           className="text-lg md:text-xl font-semibold pt-1 md:pt-2 md:pb-1.5 drop-shadow-lg"
         >
-          I. Farhat
+          <span className="md:hidden">I. Farhat</span>
+          <span className="hidden md:inline">Imran Farhat</span>
         </Link>
         <div className="flex gap-2 md:gap-3 items-center justify-center">
           <NavLink to="/" title="Home (Alt + h)" className="nav-link-n">
