@@ -365,7 +365,7 @@ function Footer() {
               href={cvPdf}
               download="Imran Farhat Resume.pdf"
               title="Download Resume"
-              className="feedback-tab-btn text-center"
+              className="feedback-tab-btn min-w-0 text-center"
             >
               Download Resume &#9729;
             </a>
